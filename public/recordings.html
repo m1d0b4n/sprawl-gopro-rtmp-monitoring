@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPRAWL - Enregistrements</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <h1>SPRAWL</h1>
+      <div class="nav-separator"></div>
+      <span class="nav-page">Enregistrements</span>
+    </div>
+    <div class="navbar-actions">
+      <a href="/dashboard.html" class="nav-link">Tableau de bord</a>
+      <button id="logout-btn" class="btn btn-ghost btn-sm">Deconnexion</button>
+    </div>
+  </nav>
+
+  <!-- Content -->
+  <main class="recordings-container">
+    <!-- Player -->
+    <div id="player-section" class="recordings-player" style="display: none;">
+      <div class="video-container">
+        <video id="rec-video" controls></video>
+      </div>
+    </div>
+
+    <!-- Recordings grid -->
+    <div id="recordings-grid" class="recordings-grid"></div>
+
+    <!-- Empty state -->
+    <div id="empty-state" class="empty-state" style="display: none;">
+      <div class="empty-state-icon">--</div>
+      <p>Aucun enregistrement pour le moment.</p>
+      <p style="margin-top: 6px; font-size: 0.8rem;">Les videos seront enregistrees automatiquement lors de la detection de mouvement.</p>
+    </div>
+  </main>
+
+  <!-- Confirm dialog -->
+  <div id="confirm-overlay" class="confirm-overlay">
+    <div class="confirm-dialog">
+      <h3>Supprimer l'enregistrement</h3>
+      <p id="confirm-text">Voulez-vous vraiment supprimer cet enregistrement ?</p>
+      <div class="confirm-actions">
+        <button id="confirm-cancel" class="btn btn-ghost btn-sm">Annuler</button>
+        <button id="confirm-delete" class="btn btn-danger btn-sm">Supprimer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/recordings.js"></script>
+</body>
+</html>

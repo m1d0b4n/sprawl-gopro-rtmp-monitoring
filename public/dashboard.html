@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPRAWL - Tableau de Bord</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <h1>SPRAWL</h1>
+      <div class="nav-separator"></div>
+      <span class="nav-page">Tableau de bord</span>
+    </div>
+    <div class="navbar-actions">
+      <a href="/recordings.html" class="nav-link">Enregistrements</a>
+      <button id="logout-btn" class="btn btn-ghost btn-sm">Deconnexion</button>
+    </div>
+  </nav>
+
+  <!-- Dashboard -->
+  <main class="dashboard">
+    <!-- Video area -->
+    <div>
+      <div class="video-container">
+        <video id="live-video" autoplay muted playsinline></video>
+
+        <div id="video-overlay" class="video-overlay">
+          <div class="video-overlay-icon"></div>
+          <div class="video-overlay-text">En attente du flux video...</div>
+        </div>
+
+        <div id="recording-badge" class="recording-badge">
+          <span class="recording-dot"></span>
+          REC
+        </div>
+
+        <div id="motion-badge" class="motion-badge">
+          MOUVEMENT
+        </div>
+      </div>
+    </div>
+
+    <!-- Status panel -->
+    <aside class="status-panel">
+      <!-- Stream status -->
+      <div class="panel-card">
+        <div class="panel-card-title">Statut</div>
+        <div class="status-list">
+          <div class="status-item">
+            <span class="status-label">Flux video</span>
+            <div class="status-indicator">
+              <span id="stream-text" class="status-text">Deconnecte</span>
+              <span id="stream-dot" class="status-dot"></span>
+            </div>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Mouvement</span>
+            <div class="status-indicator">
+              <span id="motion-text" class="status-text">Aucun</span>
+              <span id="motion-dot" class="status-dot"></span>
+            </div>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Enregistrement</span>
+            <div class="status-indicator">
+              <span id="rec-text" class="status-text">Inactif</span>
+              <span id="rec-dot" class="status-dot"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detection settings -->
+      <div class="panel-card">
+        <div class="panel-card-title">Detection</div>
+        <div class="toggle-container">
+          <span class="toggle-label">Detection de mouvement</span>
+          <label class="toggle">
+            <input type="checkbox" id="motion-toggle">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Info -->
+      <div class="panel-card">
+        <div class="panel-card-title">Connexion RTMP</div>
+        <div id="rtmp-url" style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-secondary); word-break: break-all; line-height: 1.6;">...</div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/mpegts.js@1.7.3/dist/mpegts.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
